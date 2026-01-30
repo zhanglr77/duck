@@ -1,0 +1,262 @@
+<mujoco model="Small Bumps Terrain">
+    <include file="open_duck_mini_v2.xml"/>
+
+    <visual>
+        <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+        <rgba haze="0.15 0.25 0.35 1"/>
+        <global azimuth="160" elevation="-20"/>
+    </visual>
+
+    <asset>
+        <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+        <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.8 0.8 0.8" rgb2="0.7 0.7 0.7"
+            markrgb="0.6 0.6 0.6" width="300" height="300"/>
+        <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="10 10" reflectance="0.2"/>
+        <material name="bump" rgba="0.7 0.6 0.5 1"/>
+    </asset>
+
+    <worldbody>
+        <!-- 主地面 -->
+        <body name="floor">
+            <geom name="floor" size="20 20 0.01" type="plane" material="groundplane" contype="1" conaffinity="0"
+                priority="1" friction="0.8" condim="3"/>
+        </body>
+
+        <!-- 固定间隔的凸起（20cm 间距，1cm 高度，圆柱形）-->
+        <!-- X 方向：-2.0 到 4.0 米，间隔 0.2 米 -->
+        <!-- Y 方向：-1.0 到 1.0 米，间隔 0.2 米 -->
+        
+        <!-- Y = -1.0 排 -->
+        <geom name="bump_r0c0" type="box" size="0.03 0.03 0.005" pos="-2.0 -1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r0c1" type="box" size="0.03 0.03 0.005" pos="-1.8 -1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r0c2" type="box" size="0.03 0.03 0.005" pos="-1.6 -1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r0c3" type="box" size="0.03 0.03 0.005" pos="-1.4 -1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r0c4" type="box" size="0.03 0.03 0.005" pos="-1.2 -1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r0c5" type="box" size="0.03 0.03 0.005" pos="-1.0 -1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r0c6" type="box" size="0.03 0.03 0.005" pos="-0.8 -1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r0c7" type="box" size="0.03 0.03 0.005" pos="-0.6 -1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r0c8" type="box" size="0.03 0.03 0.005" pos="-0.4 -1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r0c9" type="box" size="0.03 0.03 0.005" pos="-0.2 -1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r0c10" type="box" size="0.03 0.03 0.005" pos="0.0 -1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r0c11" type="box" size="0.03 0.03 0.005" pos="0.2 -1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r0c12" type="box" size="0.03 0.03 0.005" pos="0.4 -1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r0c13" type="box" size="0.03 0.03 0.005" pos="0.6 -1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r0c14" type="box" size="0.03 0.03 0.005" pos="0.8 -1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r0c15" type="box" size="0.03 0.03 0.005" pos="1.0 -1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r0c16" type="box" size="0.03 0.03 0.005" pos="1.2 -1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r0c17" type="box" size="0.03 0.03 0.005" pos="1.4 -1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r0c18" type="box" size="0.03 0.03 0.005" pos="1.6 -1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r0c19" type="box" size="0.03 0.03 0.005" pos="1.8 -1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r0c20" type="box" size="0.03 0.03 0.005" pos="2.0 -1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r0c21" type="box" size="0.03 0.03 0.005" pos="2.2 -1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r0c22" type="box" size="0.03 0.03 0.005" pos="2.4 -1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r0c23" type="box" size="0.03 0.03 0.005" pos="2.6 -1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r0c24" type="box" size="0.03 0.03 0.005" pos="2.8 -1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r0c25" type="box" size="0.03 0.03 0.005" pos="3.0 -1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r0c26" type="box" size="0.03 0.03 0.005" pos="3.2 -1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r0c27" type="box" size="0.03 0.03 0.005" pos="3.4 -1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r0c28" type="box" size="0.03 0.03 0.005" pos="3.6 -1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r0c29" type="box" size="0.03 0.03 0.005" pos="3.8 -1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r0c30" type="box" size="0.03 0.03 0.005" pos="4.0 -1.0 0.005" material="bump" friction="0.8"/>
+
+        <!-- Y = -0.8 排 -->
+        <geom name="bump_r1c0" type="box" size="0.03 0.03 0.005" pos="-2.0 -0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r1c1" type="box" size="0.03 0.03 0.005" pos="-1.8 -0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r1c2" type="box" size="0.03 0.03 0.005" pos="-1.6 -0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r1c3" type="box" size="0.03 0.03 0.005" pos="-1.4 -0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r1c4" type="box" size="0.03 0.03 0.005" pos="-1.2 -0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r1c5" type="box" size="0.03 0.03 0.005" pos="-1.0 -0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r1c6" type="box" size="0.03 0.03 0.005" pos="-0.8 -0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r1c7" type="box" size="0.03 0.03 0.005" pos="-0.6 -0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r1c8" type="box" size="0.03 0.03 0.005" pos="-0.4 -0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r1c9" type="box" size="0.03 0.03 0.005" pos="-0.2 -0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r1c10" type="box" size="0.03 0.03 0.005" pos="0.0 -0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r1c11" type="box" size="0.03 0.03 0.005" pos="0.2 -0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r1c12" type="box" size="0.03 0.03 0.005" pos="0.4 -0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r1c13" type="box" size="0.03 0.03 0.005" pos="0.6 -0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r1c14" type="box" size="0.03 0.03 0.005" pos="0.8 -0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r1c15" type="box" size="0.03 0.03 0.005" pos="1.0 -0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r1c16" type="box" size="0.03 0.03 0.005" pos="1.2 -0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r1c17" type="box" size="0.03 0.03 0.005" pos="1.4 -0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r1c18" type="box" size="0.03 0.03 0.005" pos="1.6 -0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r1c19" type="box" size="0.03 0.03 0.005" pos="1.8 -0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r1c20" type="box" size="0.03 0.03 0.005" pos="2.0 -0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r1c21" type="box" size="0.03 0.03 0.005" pos="2.2 -0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r1c22" type="box" size="0.03 0.03 0.005" pos="2.4 -0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r1c23" type="box" size="0.03 0.03 0.005" pos="2.6 -0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r1c24" type="box" size="0.03 0.03 0.005" pos="2.8 -0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r1c25" type="box" size="0.03 0.03 0.005" pos="3.0 -0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r1c26" type="box" size="0.03 0.03 0.005" pos="3.2 -0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r1c27" type="box" size="0.03 0.03 0.005" pos="3.4 -0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r1c28" type="box" size="0.03 0.03 0.005" pos="3.6 -0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r1c29" type="box" size="0.03 0.03 0.005" pos="3.8 -0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r1c30" type="box" size="0.03 0.03 0.005" pos="4.0 -0.8 0.005" material="bump" friction="0.8"/>
+
+        <!-- Y = -0.6 排 -->
+        <geom name="bump_r2c0" type="box" size="0.03 0.03 0.005" pos="-2.0 -0.6 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r2c5" type="box" size="0.03 0.03 0.005" pos="-1.0 -0.6 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r2c10" type="box" size="0.03 0.03 0.005" pos="0.0 -0.6 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r2c15" type="box" size="0.03 0.03 0.005" pos="1.0 -0.6 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r2c20" type="box" size="0.03 0.03 0.005" pos="2.0 -0.6 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r2c25" type="box" size="0.03 0.03 0.005" pos="3.0 -0.6 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r2c30" type="box" size="0.03 0.03 0.005" pos="4.0 -0.6 0.005" material="bump" friction="0.8"/>
+
+        <!-- Y = -0.4 排 -->
+        <geom name="bump_r3c0" type="box" size="0.03 0.03 0.005" pos="-2.0 -0.4 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r3c5" type="box" size="0.03 0.03 0.005" pos="-1.0 -0.4 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r3c10" type="box" size="0.03 0.03 0.005" pos="0.0 -0.4 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r3c15" type="box" size="0.03 0.03 0.005" pos="1.0 -0.4 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r3c20" type="box" size="0.03 0.03 0.005" pos="2.0 -0.4 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r3c25" type="box" size="0.03 0.03 0.005" pos="3.0 -0.4 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r3c30" type="box" size="0.03 0.03 0.005" pos="4.0 -0.4 0.005" material="bump" friction="0.8"/>
+
+        <!-- Y = -0.2 排 -->
+        <geom name="bump_r4c0" type="box" size="0.03 0.03 0.005" pos="-2.0 -0.2 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r4c5" type="box" size="0.03 0.03 0.005" pos="-1.0 -0.2 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r4c10" type="box" size="0.03 0.03 0.005" pos="0.0 -0.2 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r4c15" type="box" size="0.03 0.03 0.005" pos="1.0 -0.2 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r4c20" type="box" size="0.03 0.03 0.005" pos="2.0 -0.2 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r4c25" type="box" size="0.03 0.03 0.005" pos="3.0 -0.2 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r4c30" type="box" size="0.03 0.03 0.005" pos="4.0 -0.2 0.005" material="bump" friction="0.8"/>
+
+        <!-- Y = 0.0 排（中心线）-->
+        <geom name="bump_r5c0" type="box" size="0.03 0.03 0.005" pos="-2.0 0.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r5c5" type="box" size="0.03 0.03 0.005" pos="-1.0 0.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r5c10" type="box" size="0.03 0.03 0.005" pos="0.0 0.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r5c15" type="box" size="0.03 0.03 0.005" pos="1.0 0.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r5c20" type="box" size="0.03 0.03 0.005" pos="2.0 0.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r5c25" type="box" size="0.03 0.03 0.005" pos="3.0 0.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r5c30" type="box" size="0.03 0.03 0.005" pos="4.0 0.0 0.005" material="bump" friction="0.8"/>
+
+        <!-- Y = 0.2 排 -->
+        <geom name="bump_r6c0" type="box" size="0.03 0.03 0.005" pos="-2.0 0.2 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r6c5" type="box" size="0.03 0.03 0.005" pos="-1.0 0.2 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r6c10" type="box" size="0.03 0.03 0.005" pos="0.0 0.2 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r6c15" type="box" size="0.03 0.03 0.005" pos="1.0 0.2 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r6c20" type="box" size="0.03 0.03 0.005" pos="2.0 0.2 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r6c25" type="box" size="0.03 0.03 0.005" pos="3.0 0.2 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r6c30" type="box" size="0.03 0.03 0.005" pos="4.0 0.2 0.005" material="bump" friction="0.8"/>
+
+        <!-- Y = 0.4 排 -->
+        <geom name="bump_r7c0" type="box" size="0.03 0.03 0.005" pos="-2.0 0.4 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r7c5" type="box" size="0.03 0.03 0.005" pos="-1.0 0.4 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r7c10" type="box" size="0.03 0.03 0.005" pos="0.0 0.4 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r7c15" type="box" size="0.03 0.03 0.005" pos="1.0 0.4 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r7c20" type="box" size="0.03 0.03 0.005" pos="2.0 0.4 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r7c25" type="box" size="0.03 0.03 0.005" pos="3.0 0.4 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r7c30" type="box" size="0.03 0.03 0.005" pos="4.0 0.4 0.005" material="bump" friction="0.8"/>
+
+        <!-- Y = 0.6 排 -->
+        <geom name="bump_r8c0" type="box" size="0.03 0.03 0.005" pos="-2.0 0.6 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r8c5" type="box" size="0.03 0.03 0.005" pos="-1.0 0.6 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r8c10" type="box" size="0.03 0.03 0.005" pos="0.0 0.6 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r8c15" type="box" size="0.03 0.03 0.005" pos="1.0 0.6 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r8c20" type="box" size="0.03 0.03 0.005" pos="2.0 0.6 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r8c25" type="box" size="0.03 0.03 0.005" pos="3.0 0.6 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r8c30" type="box" size="0.03 0.03 0.005" pos="4.0 0.6 0.005" material="bump" friction="0.8"/>
+
+        <!-- Y = 0.8 排 -->
+        <geom name="bump_r9c0" type="box" size="0.03 0.03 0.005" pos="-2.0 0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r9c1" type="box" size="0.03 0.03 0.005" pos="-1.8 0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r9c2" type="box" size="0.03 0.03 0.005" pos="-1.6 0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r9c3" type="box" size="0.03 0.03 0.005" pos="-1.4 0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r9c4" type="box" size="0.03 0.03 0.005" pos="-1.2 0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r9c5" type="box" size="0.03 0.03 0.005" pos="-1.0 0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r9c6" type="box" size="0.03 0.03 0.005" pos="-0.8 0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r9c7" type="box" size="0.03 0.03 0.005" pos="-0.6 0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r9c8" type="box" size="0.03 0.03 0.005" pos="-0.4 0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r9c9" type="box" size="0.03 0.03 0.005" pos="-0.2 0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r9c10" type="box" size="0.03 0.03 0.005" pos="0.0 0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r9c11" type="box" size="0.03 0.03 0.005" pos="0.2 0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r9c12" type="box" size="0.03 0.03 0.005" pos="0.4 0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r9c13" type="box" size="0.03 0.03 0.005" pos="0.6 0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r9c14" type="box" size="0.03 0.03 0.005" pos="0.8 0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r9c15" type="box" size="0.03 0.03 0.005" pos="1.0 0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r9c16" type="box" size="0.03 0.03 0.005" pos="1.2 0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r9c17" type="box" size="0.03 0.03 0.005" pos="1.4 0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r9c18" type="box" size="0.03 0.03 0.005" pos="1.6 0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r9c19" type="box" size="0.03 0.03 0.005" pos="1.8 0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r9c20" type="box" size="0.03 0.03 0.005" pos="2.0 0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r9c21" type="box" size="0.03 0.03 0.005" pos="2.2 0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r9c22" type="box" size="0.03 0.03 0.005" pos="2.4 0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r9c23" type="box" size="0.03 0.03 0.005" pos="2.6 0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r9c24" type="box" size="0.03 0.03 0.005" pos="2.8 0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r9c25" type="box" size="0.03 0.03 0.005" pos="3.0 0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r9c26" type="box" size="0.03 0.03 0.005" pos="3.2 0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r9c27" type="box" size="0.03 0.03 0.005" pos="3.4 0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r9c28" type="box" size="0.03 0.03 0.005" pos="3.6 0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r9c29" type="box" size="0.03 0.03 0.005" pos="3.8 0.8 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r9c30" type="box" size="0.03 0.03 0.005" pos="4.0 0.8 0.005" material="bump" friction="0.8"/>
+
+        <!-- Y = 1.0 排 -->
+        <geom name="bump_r10c0" type="box" size="0.03 0.03 0.005" pos="-2.0 1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r10c1" type="box" size="0.03 0.03 0.005" pos="-1.8 1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r10c2" type="box" size="0.03 0.03 0.005" pos="-1.6 1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r10c3" type="box" size="0.03 0.03 0.005" pos="-1.4 1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r10c4" type="box" size="0.03 0.03 0.005" pos="-1.2 1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r10c5" type="box" size="0.03 0.03 0.005" pos="-1.0 1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r10c6" type="box" size="0.03 0.03 0.005" pos="-0.8 1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r10c7" type="box" size="0.03 0.03 0.005" pos="-0.6 1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r10c8" type="box" size="0.03 0.03 0.005" pos="-0.4 1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r10c9" type="box" size="0.03 0.03 0.005" pos="-0.2 1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r10c10" type="box" size="0.03 0.03 0.005" pos="0.0 1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r10c11" type="box" size="0.03 0.03 0.005" pos="0.2 1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r10c12" type="box" size="0.03 0.03 0.005" pos="0.4 1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r10c13" type="box" size="0.03 0.03 0.005" pos="0.6 1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r10c14" type="box" size="0.03 0.03 0.005" pos="0.8 1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r10c15" type="box" size="0.03 0.03 0.005" pos="1.0 1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r10c16" type="box" size="0.03 0.03 0.005" pos="1.2 1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r10c17" type="box" size="0.03 0.03 0.005" pos="1.4 1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r10c18" type="box" size="0.03 0.03 0.005" pos="1.6 1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r10c19" type="box" size="0.03 0.03 0.005" pos="1.8 1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r10c20" type="box" size="0.03 0.03 0.005" pos="2.0 1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r10c21" type="box" size="0.03 0.03 0.005" pos="2.2 1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r10c22" type="box" size="0.03 0.03 0.005" pos="2.4 1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r10c23" type="box" size="0.03 0.03 0.005" pos="2.6 1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r10c24" type="box" size="0.03 0.03 0.005" pos="2.8 1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r10c25" type="box" size="0.03 0.03 0.005" pos="3.0 1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r10c26" type="box" size="0.03 0.03 0.005" pos="3.2 1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r10c27" type="box" size="0.03 0.03 0.005" pos="3.4 1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r10c28" type="box" size="0.03 0.03 0.005" pos="3.6 1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r10c29" type="box" size="0.03 0.03 0.005" pos="3.8 1.0 0.005" material="bump" friction="0.8"/>
+        <geom name="bump_r10c30" type="box" size="0.03 0.03 0.005" pos="4.0 1.0 0.005" material="bump" friction="0.8"/>
+    </worldbody>
+
+    <keyframe>
+        <key name="home"
+            qpos="
+    0 0 0.15
+    1 0 0 0
+      0.002
+        0.053
+        -0.63
+        1.368
+        -0.784
+        0
+        0
+        0
+        0
+        -0.003
+        -0.065
+        0.635
+        1.379
+        -0.796
+"
+            ctrl="
+          0.002
+        0.053
+        -0.63
+        1.368
+        -0.784
+        0
+        0
+        0
+        0
+        -0.003
+        -0.065
+        0.635
+        1.379
+        -0.796
+          "/>
+    </keyframe>
+</mujoco>
